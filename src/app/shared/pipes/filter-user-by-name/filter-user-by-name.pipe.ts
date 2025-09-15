@@ -15,9 +15,17 @@ export class FilterUserByNamePipe implements PipeTransform {
       return users;
     }
     
-    return users.filter(user => 
-      user.first_name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    return users.filter(user => {
+      // Verificar que el usuario tenga first_name válido
+      if (!user || !user.first_name) {
+        return false;
+      }
+      
+      // Crear un nombre completo incluyendo first_name y last_name si existe
+      const fullName = `${user.first_name} ${user.last_name || ''}`.trim();
+      
+      return fullName.toLowerCase().includes(searchTerm.toLowerCase());
+    });
   }
 
 }

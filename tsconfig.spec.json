@@ -14,6 +14,7 @@
   ],
   "include": [
     "src/**/*.spec.ts",
+    "src/testing/**/*.spec.ts",
     "hacker-rank/**/*.spec.ts",
     "src/**/*.d.ts"
   ]

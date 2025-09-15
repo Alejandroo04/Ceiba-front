@@ -3,32 +3,78 @@
   ids = nav-bar__btn-list-user, nav-bar__btn-create-user, nav-bar__btn-logout
 -->
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-  <div class="container">
-    <a class="navbar-brand" href="#">User Management</a>
+<nav class="modern-navbar">
+  <div class="navbar-container">
+    <!-- Logo y título -->
+    <div class="navbar-brand">
+      <img src="assets/images/logo/ceiba-icono.png" alt="Ceiba" class="brand-logo">
+      <span class="brand-text">User Management</span>
+    </div>
     
-    <div class="navbar-nav ml-auto">
+    <!-- Menú de navegación -->
+    <div class="navbar-menu">
       <a 
         id="nav-bar__btn-list-user" 
-        class="nav-link" 
+        class="nav-item" 
         routerLink="/users/list"
         routerLinkActive="active">
-        List Users
+        <i class="nav-icon">👥</i>
+        <span class="nav-text">Lista de Usuarios</span>
       </a>
+      
       <a 
         id="nav-bar__btn-create-user" 
-        class="nav-link" 
+        class="nav-item" 
         routerLink="/users/create"
         routerLinkActive="active">
-        Create User
+        <i class="nav-icon">➕</i>
+        <span class="nav-text">Crear Usuario</span>
       </a>
+      
       <a 
         id="nav-bar__btn-logout" 
-        class="nav-link" 
+        class="nav-item logout-btn" 
         href="#"
         (click)="logout()">
-        Logout
+        <i class="nav-icon">🚪</i>
+        <span class="nav-text">Cerrar Sesión</span>
       </a>
     </div>
+
+    <!-- Menú móvil -->
+    <div class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </div>
+  </div>
+
+  <!-- Menú móvil desplegable -->
+  <div class="mobile-menu" [class.active]="mobileMenuOpen">
+    <a 
+      class="mobile-nav-item" 
+      routerLink="/users/list"
+      routerLinkActive="active"
+      (click)="closeMobileMenu()">
+      <i class="nav-icon">👥</i>
+      <span>Lista de Usuarios</span>
+    </a>
+    
+    <a 
+      class="mobile-nav-item" 
+      routerLink="/users/create"
+      routerLinkActive="active"
+      (click)="closeMobileMenu()">
+      <i class="nav-icon">➕</i>
+      <span>Crear Usuario</span>
+    </a>
+    
+    <a 
+      class="mobile-nav-item logout-btn" 
+      href="#"
+      (click)="logout(); closeMobileMenu()">
+      <i class="nav-icon">🚪</i>
+      <span>Cerrar Sesión</span>
+    </a>
   </div>
 </nav>

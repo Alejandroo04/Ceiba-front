@@ -4,59 +4,131 @@
   Remplazar [index] por el valor ejemplo "user-list__table-item-0"
 -->
 
-<app-nav-bar></app-nav-bar>
-
-<div class="container mt-4">
-  <div class="row">
-    <div class="col-12">
-      <h2>Users List</h2>
+<div class="users-container">
+  <div class="content-wrapper animate-fade-in-up">
+    <!-- Header Section -->
+    <div class="page-header">
+      <div class="header-content">
+        <h1 class="page-title">
+          <i class="title-icon">👥</i>
+          Gestión de Usuarios
+        </h1>
+        <p class="page-subtitle">Administra y visualiza todos los usuarios del sistema</p>
+      </div>
       
-      <!-- Search Input -->
-      <div class="mb-3">
-        <input 
-          type="text" 
-          id="user-list__filter"
-          class="form-control" 
-          placeholder="Search by name (minimum 3 characters)"
-          [(ngModel)]="searchTerm">
+      <!-- Search Section -->
+      <div class="search-section">
+        <div class="search-container">
+          <i class="search-icon">🔍</i>
+          <input 
+            type="text" 
+            id="user-list__filter"
+            class="search-input" 
+            placeholder="Buscar usuarios por nombre (mínimo 3 caracteres)"
+            [(ngModel)]="searchTerm">
+          <div class="search-indicator" *ngIf="searchTerm && searchTerm.length >= 3">
+            <span class="results-count">
+              {{ (users | filterUserByName:searchTerm).length }} resultado(s)
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users Grid/Table -->
+    <div class="users-content">
+      <div class="table-container">
+        <table id="user-list__table" class="modern-table">
+          <thead>
+            <tr class="table-header">
+              <th class="col-avatar">Avatar</th>
+              <th class="col-name">Nombre</th>
+              <th class="col-email">Correo Electrónico</th>
+              <th class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr 
+              *ngFor="let user of users | filterUserByName:searchTerm; let i = index"
+              [id]="'user-list__table-item-' + i"
+              class="table-row animate-slide-in-right"
+              [style.animation-delay]="(i * 100) + 'ms'">
+              
+              <td class="col-avatar">
+                <div class="avatar-container">
+                  <img 
+                    [id]="'user-list__table-item-' + i + '-avatar'"
+                    [src]="user.avatar" 
+                    [alt]="user.first_name"
+                    class="user-avatar"
+                    (error)="onImageError($event)">
+                  <div class="avatar-overlay">
+                    <i class="avatar-icon">👤</i>
+                  </div>
+                </div>
+              </td>
+              
+              <td class="col-name">
+                <div class="user-name-container">
+                  <span 
+                    [id]="'user-list__table-item-' + i + '-first_name'"
+                    class="user-name">{{ user.first_name }}</span>
+                  <span class="user-id">{{ user.last_name }} - ID: {{ user.id }}</span>
+                </div>
+              </td>
+              
+              <td class="col-email">
+                <div class="email-container">
+                  <i class="email-icon">📧</i>
+                  <span 
+                    [id]="'user-list__table-item-' + i + '-email'"
+                    class="user-email">{{ user.email }}</span>
+                </div>
+              </td>
+              
+              <td class="col-actions">
+                <button 
+                  [id]="'user-list__table-item-' + i + '-btn-delete'"
+                  class="btn btn-danger delete-btn"
+                  (click)="deleteUser(i)"
+                  [title]="'Eliminar a ' + user.first_name">
+                  <i class="btn-icon">🗑️</i>
+                  <span class="btn-text">Eliminar</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- No users state -->
+        <div class="empty-state" *ngIf="users.length === 0">
+          <div class="empty-icon">😔</div>
+          <h3 class="empty-title">No hay usuarios disponibles</h3>
+          <p class="empty-message">
+            <span *ngIf="searchTerm && searchTerm.length >= 3">
+              No se encontraron usuarios que coincidan con "{{ searchTerm }}"
+            </span>
+            <span *ngIf="!searchTerm || searchTerm.length < 3">
+              Parece que no hay usuarios en el sistema aún
+            </span>
+          </p>
+          <a routerLink="/users/create" class="btn btn-primary empty-action">
+            <i class="btn-icon">➕</i>
+            Crear primer usuario
+          </a>
+        </div>
       </div>
 
-      <!-- Users Table -->
-      <table id="user-list__table" class="table table-striped">
-        <thead>
-          <tr>
-            <th>Avatar</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr 
-            *ngFor="let user of users | filterUserByName:searchTerm; let i = index"
-            [id]="'user-list__table-item-' + i">
-            <td>
-              <img 
-                [id]="'user-list__table-item-' + i + '-avatar'"
-                [src]="user.avatar" 
-                [alt]="user.first_name"
-                class="rounded-circle"
-                width="50" 
-                height="50">
-            </td>
-            <td [id]="'user-list__table-item-' + i + '-first_name'">{{ user.first_name }}</td>
-            <td [id]="'user-list__table-item-' + i + '-email'">{{ user.email }}</td>
-            <td>
-              <button 
-                [id]="'user-list__table-item-' + i + '-btn-delete'"
-                class="btn btn-danger btn-sm"
-                (click)="deleteUser(i)">
-                Delete
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- Footer stats -->
+    <div class="stats-footer" *ngIf="users && users.length > 0">
+      <div class="stat-item">
+        <span class="stat-number">{{ users.length }}</span>
+        <span class="stat-label">Total de usuarios</span>
+      </div>
+      <div class="stat-item" *ngIf="searchTerm && searchTerm.length >= 3">
+        <span class="stat-number">{{ (users | filterUserByName:searchTerm).length }}</span>
+        <span class="stat-label">Resultados de búsqueda</span>
+      </div>
     </div>
   </div>
 </div>

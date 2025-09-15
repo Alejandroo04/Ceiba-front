@@ -10,6 +10,10 @@
     "build": "ng build",
     "test": "ng run Custom-list:hackerRank-test",
     "test-local": "ng run Custom-list:test",
+    "test-centralized": "ng run Custom-list:centralized-test --watch=false --browsers=ChromeHeadless",
+    "test-centralized-watch": "ng run Custom-list:centralized-test",
+    "test-all": "npm run test && npm run test-centralized",
+    "test-complete": "echo 'Ejecutando pruebas oficiales HackerRank...' && npm run test && echo 'Ejecutando nuestras pruebas centralizadas...' && npm run test-centralized",
     "e2e": "ng e2e"
   },
   "private": true,

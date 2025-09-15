@@ -42,6 +42,7 @@ export class LoginComponent implements OnInit{
       this.redirectUsers();
     } catch (error) {
       console.error('Error en login:', error);
+      alert('Error en el login. Verifica tus credenciales.');
     }
   }
 

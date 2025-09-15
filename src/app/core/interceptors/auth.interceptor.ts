@@ -7,6 +7,11 @@ export class AuthInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler) {
     const token = localStorage.getItem('token');
     
+    // No agregar token para peticiones de login
+    if (req.url.includes('/login')) {
+      return next.handle(req);
+    }
+    
     if (token) {
       const authReq = req.clone({
         setHeaders: {

@@ -3,60 +3,145 @@
   ids = user-create__name, user-create__name-error, user-create__job, user-create__job-error, user-create__btn-create
 -->
 
-<app-nav-bar></app-nav-bar>
+<div class="create-user-container">
+  <div class="content-wrapper animate-fade-in-up">
+    <!-- Header Section -->
+    <div class="page-header">
+      <div class="header-content">
+        <h1 class="page-title">
+          <i class="title-icon">👤</i>
+          Crear Nuevo Usuario
+        </h1>
+        <p class="page-subtitle">Completa el formulario para agregar un nuevo usuario al sistema</p>
+      </div>
+    </div>
 
-<div class="container mt-4">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card">
-        <div class="card-header">
-          <h3 class="text-center">Create User</h3>
+    <!-- Form Section -->
+    <div class="form-section">
+      <div class="form-card">
+        <div class="form-header">
+          <div class="form-icon">
+            <i class="icon">➕</i>
+          </div>
+          <h2 class="form-title">Información del Usuario</h2>
+          <p class="form-description">Proporciona los datos básicos del nuevo usuario</p>
         </div>
-        <div class="card-body">
-          <form [formGroup]="createUserForm" (ngSubmit)="onCreateUser()">
-            <div class="form-group mb-3">
-              <label for="user-create__name">Name:</label>
+
+        <form [formGroup]="createUserForm" (ngSubmit)="onCreateUser()" class="user-form">
+          <!-- Name Field -->
+          <div class="form-group">
+            <label for="user-create__name" class="form-label">
+              <i class="label-icon">👨‍💼</i>
+              Nombre completo
+              <span class="required">*</span>
+            </label>
+            <div class="input-container">
               <input 
                 type="text" 
                 id="user-create__name" 
                 class="form-control"
+                [class.is-invalid]="nameErrors"
+                [class.is-valid]="createUserForm.get('name')?.valid && createUserForm.get('name')?.touched"
                 formControlName="name"
-                placeholder="Enter user name">
-              <div 
-                id="user-create__name-error" 
-                class="text-danger" 
-                *ngIf="nameErrors">
-                {{ nameErrors }}
+                placeholder="Ej: Juan Pérez">
+              <div class="input-icon">
+                <i class="icon">✏️</i>
               </div>
             </div>
+            <div 
+              id="user-create__name-error" 
+              class="error-message" 
+              *ngIf="nameErrors">
+              <i class="error-icon">⚠️</i>
+              {{ nameErrors }}
+            </div>
+            <div class="success-message" *ngIf="createUserForm.get('name')?.valid && createUserForm.get('name')?.touched">
+              <i class="success-icon">✅</i>
+              Nombre válido
+            </div>
+          </div>
 
-            <div class="form-group mb-3">
-              <label for="user-create__job">Job:</label>
+          <!-- Job Field -->
+          <div class="form-group">
+            <label for="user-create__job" class="form-label">
+              <i class="label-icon">💼</i>
+              Puesto de trabajo
+              <span class="required">*</span>
+            </label>
+            <div class="input-container">
               <input 
                 type="text" 
                 id="user-create__job" 
                 class="form-control"
+                [class.is-invalid]="jobErrors"
+                [class.is-valid]="createUserForm.get('job')?.valid && createUserForm.get('job')?.touched"
                 formControlName="job"
-                placeholder="Enter user job">
-              <div 
-                id="user-create__job-error" 
-                class="text-danger" 
-                *ngIf="jobErrors">
-                {{ jobErrors }}
+                placeholder="Ej: Desarrollador Frontend">
+              <div class="input-icon">
+                <i class="icon">🔧</i>
               </div>
             </div>
-
-            <div class="text-center">
-              <button 
-                type="submit" 
-                id="user-create__btn-create" 
-                class="btn btn-primary"
-                [disabled]="createUserForm.invalid">
-                Create User
-              </button>
+            <div 
+              id="user-create__job-error" 
+              class="error-message" 
+              *ngIf="jobErrors">
+              <i class="error-icon">⚠️</i>
+              {{ jobErrors }}
             </div>
-          </form>
+            <div class="success-message" *ngIf="createUserForm.get('job')?.valid && createUserForm.get('job')?.touched">
+              <i class="success-icon">✅</i>
+              Puesto válido
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button 
+              type="submit" 
+              id="user-create__btn-create" 
+              class="btn btn-primary submit-btn"
+              [disabled]="createUserForm.invalid"
+              [class.loading]="isCreating">
+              <span class="btn-content" *ngIf="!isCreating">
+                <i class="btn-icon">🚀</i>
+                <span class="btn-text">Crear Usuario</span>
+              </span>
+              <span class="btn-content loading-content" *ngIf="isCreating">
+                <i class="btn-icon loading-spinner">⏳</i>
+                <span class="btn-text">Creando...</span>
+              </span>
+            </button>
+            
+            <a routerLink="/users/list" class="btn btn-secondary cancel-btn">
+              <i class="btn-icon">←</i>
+              <span class="btn-text">Cancelar</span>
+            </a>
+          </div>
+        </form>
+
+        <!-- Form Footer -->
+        <div class="form-footer">
+          <div class="form-tips">
+            <h4 class="tips-title">💡 Consejos:</h4>
+            <ul class="tips-list">
+              <li>El nombre debe tener al menos 2 caracteres</li>
+              <li>El puesto debe ser descriptivo y profesional</li>
+              <li>Todos los campos marcados con * son obligatorios</li>
+            </ul>
+          </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div class="message-container" *ngIf="showSuccessMessage">
+      <div class="success-card animate-slide-in-right">
+        <i class="message-icon">🎉</i>
+        <h3 class="message-title">¡Usuario creado exitosamente!</h3>
+        <p class="message-text">El nuevo usuario ha sido agregado al sistema.</p>
+        <a routerLink="/users/list" class="message-action">
+          Ver lista de usuarios →
+        </a>
       </div>
     </div>
   </div>
