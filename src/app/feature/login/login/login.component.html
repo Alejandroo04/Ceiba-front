@@ -2,3 +2,59 @@
   Recuerde conservar los id, no deben ser modificados
   ids = login__email, login__password, login__password-error, login__email-error, login__btn-login
 -->
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="text-center">Login</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+            <div class="form-group mb-3">
+              <label for="login__email">Email:</label>
+              <input 
+                type="email" 
+                id="login__email" 
+                class="form-control"
+                formControlName="email"
+                placeholder="Enter your email">
+              <span 
+                id="login__email-error" 
+                class="text-danger" 
+                *ngIf="emailErrors">
+                {{ emailErrors }}
+              </span>
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="login__password">Password:</label>
+              <input 
+                type="password" 
+                id="login__password" 
+                class="form-control"
+                formControlName="password"
+                placeholder="Enter your password">
+              <div 
+                id="login__password-error" 
+                class="text-danger" 
+                *ngIf="passwordErrors">
+                {{ passwordErrors }}
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button 
+                type="submit" 
+                id="login__btn-login" 
+                class="btn btn-primary">
+                Login
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

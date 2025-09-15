@@ -4,3 +4,60 @@
   Remplazar [index] por el valor ejemplo "user-list__table-item-0"
 -->
 
+<app-nav-bar></app-nav-bar>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <h2>Users List</h2>
+      
+      <!-- Search Input -->
+      <div class="mb-3">
+        <input 
+          type="text" 
+          id="user-list__filter"
+          class="form-control" 
+          placeholder="Search by name (minimum 3 characters)"
+          [(ngModel)]="searchTerm">
+      </div>
+
+      <!-- Users Table -->
+      <table id="user-list__table" class="table table-striped">
+        <thead>
+          <tr>
+            <th>Avatar</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr 
+            *ngFor="let user of users | filterUserByName:searchTerm; let i = index"
+            [id]="'user-list__table-item-' + i">
+            <td>
+              <img 
+                [id]="'user-list__table-item-' + i + '-avatar'"
+                [src]="user.avatar" 
+                [alt]="user.first_name"
+                class="rounded-circle"
+                width="50" 
+                height="50">
+            </td>
+            <td [id]="'user-list__table-item-' + i + '-first_name'">{{ user.first_name }}</td>
+            <td [id]="'user-list__table-item-' + i + '-email'">{{ user.email }}</td>
+            <td>
+              <button 
+                [id]="'user-list__table-item-' + i + '-btn-delete'"
+                class="btn btn-danger btn-sm"
+                (click)="deleteUser(i)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
